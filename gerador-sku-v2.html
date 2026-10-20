@@ -482,6 +482,10 @@ const CORES = [
   {cod:'LVN',nome:'Lavanda'},{cod:'GLD',nome:'Dourado'},{cod:'PRT',nome:'Prateado'},
   {cod:'EST',nome:'Estampado'},{cod:'TIE',nome:'Tie-dye'},{cod:'NUD',nome:'Nude'},
   {cod:'TER',nome:'Terracota'},{cod:'OFF',nome:'Off-white'},
+  {cod:'CML',nome:'Caramelo'},{cod:'RUM',nome:'Rum'},
+  {cod:'CRL',nome:'Coral'},{cod:'MOS',nome:'Mostarda'},{cod:'MEN',nome:'Menta'},
+  {cod:'CPP',nome:'Cappuccino'},{cod:'CHP',nome:'Champagne'},{cod:'PTR',nome:'Petróleo'},
+  {cod:'FUC',nome:'Fúcsia'},{cod:'CRM',nome:'Creme'},{cod:'BDO',nome:'Bordô'},
 ];
 const TAMANHOS = [
   {cod:'PP',nome:'PP'},{cod:'P',nome:'P'},{cod:'M',nome:'M'},
@@ -716,12 +720,18 @@ function nome4(nomeBase) {
   return code.toUpperCase();
 }
 function buildSKU(tipoCod, nomeBase, corCod, tamCod, colCod) {
-  if (!tipoCod || !nomeBase || !corCod || !tamCod) return '';
-  const base = `${tipoCod}/${nome4(nomeBase)}-${corCod}-${tamCod}`;
+  // NONE = campo intencionalmente omitido (produto pai, sem variação)
+  const corOk  = corCod  === 'NONE' || corCod  !== '';
+  const tamOk  = tamCod  === 'NONE' || tamCod  !== '';
+  if (!tipoCod || !nomeBase || !corOk || !tamOk) return '';
+  const corPart = corCod  !== 'NONE' ? `-${corCod}`  : '';
+  const tamPart = tamCod  !== 'NONE' ? `-${tamCod}`  : '';
+  const base = `${tipoCod}/${nome4(nomeBase)}${corPart}${tamPart}`;
   return colCod ? `${base}-${colCod}` : base;
 }
-function makeSelect(options, placeholder) {
+function makeSelect(options, placeholder, includeNone=false, noneLabel='') {
   let h = `<select><option value="">${placeholder}</option>`;
+  if (includeNone) h += `<option value="NONE">${noneLabel}</option>`;
   for (const o of options) h += `<option value="${o.cod}">${o.nome}</option>`;
   return h + '</select>';
 }
@@ -739,8 +749,8 @@ function addRow(data={}) {
     <td class="cell-yellow"><input type="text" id="tipo-${id}" placeholder="ex: vestido" oninput="updateRow(${id})" value="${data.tipo||''}"></td>
     <td class="cell-green"><div class="cod-out" id="cod-${id}">—</div></td>
     <td class="cell-yellow"><input type="text" id="nome-${id}" placeholder="ex: Vestido Midi" oninput="updateRow(${id})" value="${data.nome||''}"></td>
-    <td class="cell-yellow">${makeSelect(CORES,'Cor...')}</td>
-    <td class="cell-yellow">${makeSelect(TAMANHOS,'Tam...')}</td>
+    <td class="cell-yellow">${makeSelect(CORES,'Cor...',true,'Sem cor')}</td>
+    <td class="cell-yellow">${makeSelect(TAMANHOS,'Tam...',true,'Sem tamanho')}</td>
     <td class="cell-yellow">${makeSelect(COLECOES,'Coleção...')}</td>
     <td class="cell-blue">
       <div style="display:flex;align-items:center;gap:5px">
@@ -811,7 +821,7 @@ function updateRow(id) {
     skuEl.textContent=sku; skuEl.className='sku-out';
     copyEl.style.display='inline-block'; copyEl.classList.remove('copied'); copyEl.textContent='Copiar';
   } else {
-    const any = tipoText||nomeBase||corCod||tamCod;
+    const any = tipoText||nomeBase||(corCod!=='')||(tamCod!=='');
     skuEl.textContent = any ? 'complete todos os campos' : 'preencha os campos';
     skuEl.className = any ? 'sku-out partial' : 'sku-out empty';
     copyEl.style.display='none';
@@ -1059,6 +1069,26 @@ if (hasConfig && COLECOES.length) {
 <script>
 const CHANGELOG = [
   {
+    ver: 'v2 · rev5',
+    data: '19 out 2026',
+    titulo: 'Novas cores',
+    itens: [
+      'Adicionadas cores: Caramelo (CML), Rum (RUM), Coral (CRL), Mostarda (MOS), Menta (MEN)',
+      'Adicionadas cores: Cappuccino (CPP), Champagne (CHP), Petróleo (PTR), Fúcsia (FUC), Creme (CRM), Bordô (BDO)',
+      'Paleta expandida de 23 para 34 opções',
+    ]
+  },
+  {
+    ver: 'v2 · rev4',
+    data: '19 out 2026',
+    titulo: 'Suporte a produto pai (sem cor / sem tamanho)',
+    itens: [
+      'Adicionada opção "Sem cor" no seletor de cor — omite a parte de cor no SKU gerado',
+      'Adicionada opção "Sem tamanho" no seletor de tamanho — omite a parte de tamanho no SKU gerado',
+      'Permite gerar SKU de produto pai no WooCommerce e outras plataformas',
+    ]
+  },
+  {
     ver: 'v2 · rev3',
     data: '28 abr 2025',
     titulo: 'Nome ilimitado + detecção de duplicatas',
@@ -1163,6 +1193,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChangel
   ║      "Vestido Midi", "Vestido de Bolinha", "Vestido Etc"     ║
   ║      que antes geravam todos VEST                            ║
   ║                                                              ║
+  ║  v2 · rev4 — opções sem cor e sem tamanho                        ║
+  ║    · Adicionadas opções "Sem cor" e "Sem tamanho" nos selects    ║
+  ║    · Permite gerar SKU de produto pai sem variações              ║
+  ║    · Campos omitidos não aparecem no SKU gerado                  ║
+  ║                                                                  ║
   ║  v2 · rev3 — nome ilimitado + detecção de duplicatas         ║
   ║    · Removido limite de 4 chars no nome base:                ║
   ║      · Mínimo 4 chars (complementa com letras da 1ª palavra) ║
