@@ -472,6 +472,36 @@ const TIPOS = [
   {cod:'PUL',nome:'Pulseira',   alias:['pulseira','bracelet','bracelete']},
   {cod:'ANE',nome:'Anel',       alias:['anel','ring']},
   {cod:'MEI',nome:'Meia',       alias:['meia','sock','socks','meia-calça','meia calca']},
+  // ── Calçados ──
+  {cod:'MUL',nome:'Mule',            alias:['mule','mules']},
+  {cod:'FLA',nome:'Flat',            alias:['flat','flats']},
+  {cod:'SCA',nome:'Scarpin',         alias:['scarpin','scarpins','scarpin salto']},
+  {cod:'SDL',nome:'Sandália',        alias:['sandalia','sandália','sandalias','sandálias']},
+  {cod:'BOT',nome:'Bota',            alias:['bota','botas','boot','boots']},
+  {cod:'BTI',nome:'Botinha',         alias:['botinha','bota cano curto','ankle boot','ankle boots','botina']},
+  {cod:'OTK',nome:'Bota Cano Alto',  alias:['bota cano alto','bota over the knee','over the knee','otk']},
+  {cod:'COT',nome:'Coturno',         alias:['coturno','coturnos']},
+  {cod:'PLA',nome:'Plataforma',      alias:['plataforma','plataformas','flatform','flatforms']},
+  {cod:'RAS',nome:'Rasteira',        alias:['rasteira','rasteiras','rasteirinha','rasteirinhas']},
+  {cod:'SLA',nome:'Salto Alto',      alias:['salto alto','saltos altos']},
+  {cod:'SLM',nome:'Salto Médio',     alias:['salto medio','salto médio','saltos medios','saltos médios']},
+  {cod:'SLB',nome:'Salto Baixo',     alias:['salto baixo','saltos baixos']},
+  {cod:'SLG',nome:'Salto Bloco',     alias:['salto bloco','salto grosso','bloco']},
+  {cod:'ANA',nome:'Anabela',         alias:['anabela','anabelas']},
+  {cod:'PAP',nome:'Papete',          alias:['papete','papetes']},
+  {cod:'SPT',nome:'Sapatilha',       alias:['sapatilha','sapatilhas','sapatilha bailarina','bailarina']},
+  {cod:'TEN',nome:'Tênis',           alias:['tenis','tênis','sneaker','sneakers']},
+  {cod:'CHI',nome:'Chinelo',         alias:['chinelo','chinelos','flip flop','havaianas']},
+  {cod:'SLI',nome:'Slide',           alias:['slide','slides']},
+  {cod:'TAM',nome:'Tamanco',         alias:['tamanco','tamancos','clog','clogs']},
+  {cod:'MOC',nome:'Mocassim',        alias:['mocassim','mocassins','loafer','loafers']},
+  {cod:'OXF',nome:'Oxford',          alias:['oxford','oxfords','sapato oxford']},
+  {cod:'SOC',nome:'Sapato Social',   alias:['sapato social','sapato','sapatos']},
+  {cod:'PEE',nome:'Peep Toe',        alias:['peep toe','peeptoe']},
+  {cod:'SLK',nome:'Slingback',       alias:['slingback','slingbacks']},
+  {cod:'MJA',nome:'Mary Jane',       alias:['mary jane','maryjane','sapato boneca','boneca']},
+  {cod:'ALP',nome:'Alpargata',       alias:['alpargata','alpargatas','espadrille','espadrilles']},
+  {cod:'SPN',nome:'Sapatênis',       alias:['sapatenis','sapatênis']},
 ];
 const CORES = [
   {cod:'PTO',nome:'Preto'},{cod:'BCO',nome:'Branco'},{cod:'CIN',nome:'Cinza'},
@@ -484,15 +514,20 @@ const CORES = [
   {cod:'TER',nome:'Terracota'},{cod:'OFF',nome:'Off-white'},
   {cod:'CML',nome:'Caramelo'},{cod:'RUM',nome:'Rum'},
   {cod:'CRL',nome:'Coral'},{cod:'MOS',nome:'Mostarda'},{cod:'MEN',nome:'Menta'},
-  {cod:'CPP',nome:'Cappuccino'},{cod:'CHP',nome:'Champagne'},{cod:'PTR',nome:'Petróleo'},
+  {cod:'CPP',nome:'Cappuccino'},{cod:'CHP',nome:'Champanhe'},{cod:'PTR',nome:'Petróleo'},
   {cod:'FUC',nome:'Fúcsia'},{cod:'CRM',nome:'Creme'},{cod:'BDO',nome:'Bordô'},
+  {cod:'BRZ',nome:'Bronze'},{cod:'VDE',nome:'Verde Escuro'},{cod:'VLM',nome:'Verde Lima'},
+  {cod:'OVL',nome:'Ouro Velho'},{cod:'PVL',nome:'Prata Velho'},{cod:'ONX',nome:'Ônix'},
 ];
 const TAMANHOS = [
   {cod:'PP',nome:'PP'},{cod:'P',nome:'P'},{cod:'M',nome:'M'},
   {cod:'G',nome:'G'},{cod:'GG',nome:'GG'},{cod:'XGG',nome:'XGG'},
-  {cod:'34',nome:'34'},{cod:'36',nome:'36'},{cod:'38',nome:'38'},
-  {cod:'40',nome:'40'},{cod:'42',nome:'42'},{cod:'44',nome:'44'},
-  {cod:'46',nome:'46'},{cod:'48',nome:'48'},{cod:'UN',nome:'Único'},
+  {cod:'33',nome:'33'},{cod:'34',nome:'34'},{cod:'35',nome:'35'},
+  {cod:'36',nome:'36'},{cod:'37',nome:'37'},{cod:'38',nome:'38'},
+  {cod:'39',nome:'39'},{cod:'40',nome:'40'},{cod:'41',nome:'41'},
+  {cod:'42',nome:'42'},{cod:'43',nome:'43'},{cod:'44',nome:'44'},
+  {cod:'45',nome:'45'},{cod:'46',nome:'46'},{cod:'48',nome:'48'},
+  {cod:'UN',nome:'Único'},
 ];
 
 // ── COLECOES — from localStorage ────────────────────────────
@@ -1069,6 +1104,17 @@ if (hasConfig && COLECOES.length) {
 <script>
 const CHANGELOG = [
   {
+    ver: 'v2 · rev6',
+    data: '14 dez 2026',
+    titulo: 'Calçados + novas cores',
+    itens: [
+      'Novos tipos de peça (calçados): Mule, Flat, Scarpin, Sandália, Bota, Botinha, Bota Cano Alto, Coturno, Plataforma, Rasteira, Salto Alto/Médio/Baixo/Bloco, Anabela, Papete, Sapatilha, Tênis, Chinelo, Slide, Tamanco, Mocassim, Oxford, Sapato Social, Peep Toe, Slingback, Mary Jane, Alpargata e Sapatênis',
+      'Numeração de calçados nos tamanhos: 33 a 45 (todos os números)',
+      'Novas cores: Bronze (BRZ), Verde Escuro (VDE), Verde Lima (VLM), Ouro Velho (OVL), Prata Velho (PVL), Ônix (ONX)',
+      'Champagne renomeado para Champanhe (código CHP mantido)',
+    ]
+  },
+  {
     ver: 'v2 · rev5',
     data: '19 out 2026',
     titulo: 'Novas cores',
@@ -1193,6 +1239,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChangel
   ║      "Vestido Midi", "Vestido de Bolinha", "Vestido Etc"     ║
   ║      que antes geravam todos VEST                            ║
   ║                                                              ║
+  ║  v2 · rev6 — calçados + novas cores                              ║
+  ║    · Tipos de calçado, numeração 33–45, 6 novas cores            ║
+  ║                                                                  ║
+  ║  v2 · rev5 — novas cores (paleta ampliada)                       ║
+  ║                                                                  ║
   ║  v2 · rev4 — opções sem cor e sem tamanho                        ║
   ║    · Adicionadas opções "Sem cor" e "Sem tamanho" nos selects    ║
   ║    · Permite gerar SKU de produto pai sem variações              ║
